@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="simLottery.Pages.FuCai"
+             xmlns:viewModel="clr-namespace:simLottery.ViewModel"
+             x:DataType="viewModel:ShuangSeQiu"
+             Title="双色球">
+    
+    <ContentPage.BindingContext>
+        <viewModel:ShuangSeQiu />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <HorizontalStackLayout 
+            Grid.Row="0"
+            HorizontalOptions="Center" 
+            VerticalOptions="Center">
+            
+            <Grid Margin="4">
+                <Image 
+                    Source="shuangseqiu_red.png" 
+                    WidthRequest="42"
+                    HeightRequest="48"
+                    />
+                <Label 
+                    x:Name="txtRedNumber01"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding RedNumber01}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="shuangseqiu_red.png" 
+                    WidthRequest="42"
+                    HeightRequest="48"
+                    />
+                <Label 
+                    x:Name="txtRedNumber02"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding RedNumber02}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="shuangseqiu_red.png" 
+                    WidthRequest="42"
+                    HeightRequest="48"
+                    />
+                <Label 
+                    x:Name="txtRedNumber03"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding RedNumber03}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="shuangseqiu_red.png" 
+                    WidthRequest="42"
+                    HeightRequest="48"
+                    />
+                <Label 
+                    x:Name="txtRedNumber04"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding RedNumber04}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="shuangseqiu_red.png" 
+                    WidthRequest="42"
+                    HeightRequest="48"
+                    />
+                <Label 
+                    x:Name="txtRedNumber05"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding RedNumber05}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="shuangseqiu_red.png" 
+                    WidthRequest="42"
+                    HeightRequest="48"
+                    />
+                <Label 
+                    x:Name="txtRedNumber06"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding RedNumber06}"
+                    />
+            </Grid>
+
+
+            <Grid Margin="4">
+                <Image 
+                    Source="shuangseqiu_blue.png" 
+                    WidthRequest="42"
+                    HeightRequest="48"
+                    />
+                <Label 
+                    x:Name="txtBlueNumber01"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding BlueNumber01}"
+                    />
+            </Grid>
+        </HorizontalStackLayout>
+
+
+        <!--<Label x:Name="lblDown1" Grid.Row="2" Text="{Binding Down1}"  />
+        <Label x:Name="lblDown2" Grid.Row="3" Text="{Binding Down2}"  />
+        <Label x:Name="lblDown3" Grid.Row="4" Text="{Binding Down3}"  />
+        <Label x:Name="lblDown4" Grid.Row="5" Text="{Binding Down4}"  />
+        <Label x:Name="lblDown5" Grid.Row="6" Text="{Binding Down5}"  />
+        <Label x:Name="lblDown6" Grid.Row="7" Text="{Binding Down6}"  />
+        <Label x:Name="lblDown7" Grid.Row="8" Text="{Binding Down6}"  />-->
+
+        <Button 
+            x:Name="btnRoll"
+            Grid.Row="2"
+            Text="中"
+            Margin="12"
+            FontSize="Large"
+            FontAttributes="Bold"
+            Command="{Binding RollCommand}"
+            CommandParameter=""
+            />
+        
+    </Grid>
+</ContentPage>

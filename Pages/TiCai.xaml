@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModel="clr-namespace:simLottery.ViewModel"
+             x:Class="simLottery.Pages.TiCai"
+             x:DataType="viewModel:DaLeTou"
+             Title="超级大乐透">
+
+    <ContentPage.BindingContext>
+        <viewModel:DaLeTou />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <HorizontalStackLayout 
+            Grid.Row="0"
+            HorizontalOptions="Center" 
+            VerticalOptions="Center">
+
+            <Grid Margin="4">
+                <Image 
+                    Source="daletou_blue.png" 
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    />
+                <Label 
+                    x:Name="txtBlueNumber01"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding BlueNumber01}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="daletou_blue.png" 
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    />
+                <Label 
+                    x:Name="txtBlueNumber02"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding BlueNumber02}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="daletou_blue.png" 
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    />
+                <Label 
+                    x:Name="txtBlueNumber03"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding BlueNumber03}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="daletou_blue.png" 
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    />
+                <Label 
+                    x:Name="txtBlueNumber04"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding BlueNumber04}"
+                    />
+            </Grid>
+
+            <Grid Margin="4">
+                <Image 
+                    Source="daletou_blue.png" 
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    />
+                <Label 
+                    x:Name="txtBlueNumber05"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="WhiteSmoke"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding BlueNumber05}"
+                    />
+            </Grid>
+            
+
+            <Grid Margin="4">
+                <Image 
+                    Source="daletou_yellow.png" 
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    />
+                <Label 
+                    x:Name="txtYellowNumber01"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding YellowNumber01}"
+                    />
+            </Grid>
+            
+            <Grid Margin="4">
+                <Image 
+                    Source="daletou_yellow.png" 
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    />
+                <Label 
+                    x:Name="txtYellowNumber02"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    Text="{Binding YellowNumber02}"
+                    />
+            </Grid>
+
+        </HorizontalStackLayout>
+
+        <Button 
+            x:Name="btnRoll"
+            Grid.Row="1"
+            Text="中"
+            Margin="12"
+            FontSize="Large"
+            FontAttributes="Bold"
+            Command="{Binding RollCommand}"
+            CommandParameter=""
+            />
+
+    </Grid>
+</ContentPage>

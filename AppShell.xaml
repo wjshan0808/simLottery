@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="simLottery.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:simLottery"
+    xmlns:pages="clr-namespace:simLottery.Pages"
+    Title="彩票模拟选号器">
+
+    <TabBar>
+
+        <ShellContent 
+            Title="福彩"
+            Icon="fucai_tabpage.png"
+            ContentTemplate="{DataTemplate pages:FuCai}"
+            />
+        <ShellContent 
+            Title="体彩"
+            Icon="ticai_tabpage.png"
+            ContentTemplate="{DataTemplate pages:TiCai}"
+            />
+
+    </TabBar>
+
+</Shell>
