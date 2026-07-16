@@ -16,9 +16,15 @@ namespace simLottery.ViewModel
         public required ICommand RollCommand { get; set; }
 
 
-        private readonly uint[] m_arrIndex = new uint[0x07]
+        private readonly uint[] m_arrIndex = new uint[0x38]
         {
-            0x01, 0x05, 0x0B, 0x0D, 0x07, 0x03, 0x00
+            0x01, 0xFB, 0x03, 0xEF, 0x07, 0xE5, 0x0D, 0xDF, 
+            0x13, 0xC7, 0x1D, 0xC1, 0x25, 0xB5, 0x2B, 0xAD, 
+            0x35, 0xA3, 0x3D, 0x97, 0x47, 0x8B, 0x4F, 0x83, 
+            0x59, 0x71, 0x65, 0x6B, 0x67, 0x6D, 0x61, 0x7F, 
+            0x53, 0x89, 0x49, 0x95, 0x43, 0x9D, 0x3B, 0xA7, 
+            0x2F, 0xB3, 0x29, 0xBF, 0x1F, 0xC5, 0x17, 0xD3, 
+            0x11, 0xE3, 0x0B, 0xE9, 0x05, 0xF1, 0x02, 0x00
         };
 
 
@@ -37,10 +43,42 @@ namespace simLottery.ViewModel
 
             //
             byte[] arrEntropy = new byte[0x04];
-            byte[] arrBase = RandomNumberGenerator.GetBytes(0x10);
-            for (int iIndex = 0x00; iIndex < arrEntropy.Length; ++iIndex)
+            List<int> lstIndexEntropySet = new List<int>(arrEntropy.Length) { 0x00, 0x01, 0x02, 0x03 };
+
+            //
+            int iIndexEntropySet = RandomNumberGenerator.GetInt32(0x00, lstIndexEntropySet.Count);
+            int iIndexEntropyValue = lstIndexEntropySet[iIndexEntropySet];
             {
-                arrEntropy[iIndex] = arrBase[m_arrIndex[RandomNumberGenerator.GetInt32(0x00, m_arrIndex.Length)]];
+                byte[] arrBase = RandomNumberGenerator.GetBytes(0x100);
+                arrEntropy[iIndexEntropyValue] = arrBase[m_arrIndex[RandomNumberGenerator.GetInt32(0x00, m_arrIndex.Length)]];
+                lstIndexEntropySet.Remove(iIndexEntropyValue);
+            }
+
+            //
+            iIndexEntropySet = RandomNumberGenerator.GetInt32(0x00, lstIndexEntropySet.Count);
+            iIndexEntropyValue = lstIndexEntropySet[iIndexEntropySet];
+            {
+                byte[] arrBase = RandomNumberGenerator.GetBytes(0x100);
+                arrEntropy[iIndexEntropyValue] = arrBase[m_arrIndex[RandomNumberGenerator.GetInt32(0x00, m_arrIndex.Length)]];
+                lstIndexEntropySet.Remove(iIndexEntropyValue);
+            }
+
+            //
+            iIndexEntropySet = RandomNumberGenerator.GetInt32(0x00, lstIndexEntropySet.Count);
+            iIndexEntropyValue = lstIndexEntropySet[iIndexEntropySet];
+            {
+                byte[] arrBase = RandomNumberGenerator.GetBytes(0x100);
+                arrEntropy[iIndexEntropyValue] = arrBase[m_arrIndex[RandomNumberGenerator.GetInt32(0x00, m_arrIndex.Length)]];
+                lstIndexEntropySet.Remove(iIndexEntropyValue);
+            }
+
+            //
+            iIndexEntropySet = RandomNumberGenerator.GetInt32(0x00, lstIndexEntropySet.Count);
+            iIndexEntropyValue = lstIndexEntropySet[iIndexEntropySet];
+            {
+                byte[] arrBase = RandomNumberGenerator.GetBytes(0x100);
+                arrEntropy[iIndexEntropyValue] = arrBase[m_arrIndex[RandomNumberGenerator.GetInt32(0x00, m_arrIndex.Length)]];
+                lstIndexEntropySet.Remove(iIndexEntropyValue);
             }
 
             int iIndexNumber = (int)(BitConverter.ToUInt32(arrEntropy, 0x00) % iLength);
